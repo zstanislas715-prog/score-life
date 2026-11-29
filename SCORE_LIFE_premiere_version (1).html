@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SCORE LIFE : scores, calendriers, statistiques et analyses sportives.">
+<title>SCORE LIFE | Sports, scores et analyses</title>
+<style>
+:root{--bg:#0b1016;--panel:#141c25;--panel2:#1b2632;--line:#2a3744;--text:#edf2f7;--muted:#9baaba;--gold:#ff303b;--green:#ff5962;--blue:#ff8790}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Arial,Helvetica,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+header{background:#101821;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.head{max-width:1440px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:20px;font-weight:900;letter-spacing:.7px;color:var(--gold)}.logo small{display:block;font-size:9px;color:#b8c4d1;letter-spacing:2.5px}
+.headright{display:flex;gap:10px;align-items:center}.search{background:#0a1118;color:white;border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:min(280px,38vw)}
+.livebadge{font-size:11px;color:#ff7777;font-weight:bold}.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px;padding:18px}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;height:max-content;position:sticky;top:82px}
+.navtitle{color:var(--muted);font-size:10px;font-weight:bold;letter-spacing:1.5px;padding:8px}.nav button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#c3ced9;padding:11px 10px;border-radius:8px;margin:2px 0}.nav button.active,.nav button:hover{background:#351519;color:var(--gold)}
+main{min-width:0}.topline{display:flex;justify-content:space-between;align-items:center;margin:2px 0 15px;gap:10px}.topline h1{font-size:22px;margin:0}.sub{color:var(--muted);font-size:12px}
+.page{display:none}.page.active{display:block}.tabs{display:flex;gap:7px;overflow:auto;margin:12px 0 15px}.tab,.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:#c8d2dc;padding:8px 13px;border-radius:20px}.tab.active,.chip.active{background:#351519;color:var(--gold);border-color:#8b2830}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:15px;margin-bottom:13px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.panelhead h2,.panelhead h3{font-size:15px;margin:0}.league{margin-bottom:13px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.leaguehead{background:#1a2632;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;font-weight:bold}.leaguehead small{color:var(--muted);font-weight:normal}
+.match{display:grid;grid-template-columns:65px minmax(0,1fr) 65px;align-items:center;padding:11px 13px;border-top:1px solid var(--line);gap:10px}.matchtime{font-size:11px;color:var(--muted)}.matchtime.live{color:#ff7777;font-weight:bold}.teams{display:grid;gap:5px}.teamline{display:flex;justify-content:space-between;gap:10px}.teamname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.score{font-weight:bold;font-variant-numeric:tabular-nums}.matchmeta{text-align:right;color:var(--muted);font-size:11px}
+.tablewrap{overflow:auto}.standings{width:100%;border-collapse:collapse;min-width:500px}.standings th,.standings td{padding:10px 9px;text-align:center;border-bottom:1px solid var(--line);font-size:12px}.standings th{color:var(--muted);font-weight:normal}.standings td:nth-child(2),.standings th:nth-child(2){text-align:left}.standings tr:last-child td{border-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:15px}.tile strong{display:block;font-size:21px;margin:5px 0}.tile small{color:var(--muted)}
+.newsitem{padding:14px 0;border-bottom:1px solid var(--line)}.newsitem:last-child{border:0}.newsitem h3{font-size:15px;margin:4px 0}.newsitem p{color:#b2bfcb;margin:4px 0}.label{font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+.note{background:#211316;border-left:3px solid var(--gold);padding:12px 14px;border-radius:5px;color:#c9c3b5;font-size:12px;margin-top:14px}
+.empty{text-align:center;padding:35px 15px;color:var(--muted)}.select{background:#0c131b;color:#eaf0f6;border:1px solid var(--line);padding:9px;border-radius:8px}
+footer{color:#8290a0;font-size:11px;padding:15px 2px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:12px}aside{position:static}.nav{display:flex;overflow:auto}.navtitle{display:none}.nav button{white-space:nowrap;width:auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.head{padding:12px}.headright .search{width:135px}.layout{padding:9px}.grid{grid-template-columns:1fr}.match{grid-template-columns:48px minmax(0,1fr) 45px;padding:10px}.topline h1{font-size:19px}}
+</style></head>
+<body>
+<header><div class="head"><div class="logo">SCORE LIFE<small>LIVE SCORES • SPORTS • ANALYSES</small></div><div class="headright"><span class="livebadge">● CENTRE MULTISPORT</span><input class="search" id="globalSearch" placeholder="Rechercher un club…"></div></div></header>
+<div class="layout">
+<aside><div class="navtitle">MENU PRINCIPAL</div><nav class="nav">
+<button class="active" data-page="live">◉ &nbsp; Résultats</button><button data-page="calendrier">▦ &nbsp; Calendrier</button><button data-page="sports">🏆 &nbsp; Sports & championnats</button><button data-page="classements">☷ &nbsp; Classements</button><button data-page="equipes">👥 &nbsp; Équipes & clubs</button><button data-page="statistiques">▥ &nbsp; Statistiques</button><button data-page="actualites">▤ &nbsp; Actualités</button><button data-page="apropos">ⓘ &nbsp; À propos</button>
+</nav></aside>
+<main>
+<div class="topline"><div><div class="sub">VOTRE UNIVERS SPORTIF</div><h1 id="pageTitle">Scores & matchs</h1></div><div class="sub" id="today"></div></div>
+<section class="page active" id="live">
+<div class="tabs"><button class="tab active" data-day="today">Aujourd'hui</button><button class="tab" data-day="tomorrow">Demain</button><button class="tab" data-day="yesterday">Hier</button></div>
+<div class="panel"><div class="panelhead"><h2>Centre des matchs</h2><span class="sub">Tous les sports • Plusieurs compétitions</span></div><div id="matchFeed"></div></div>
+<div class="note">Mode démonstration : les événements affichés sont des exemples et ne sont pas des résultats ou horaires en direct. Pour obtenir les données réelles de chaque sport et championnat, il faudra connecter une ou plusieurs API sportives fiables.</div>
+</section>
+<section class="page" id="calendrier"><div class="panel"><div class="panelhead"><h2>Calendrier des rencontres</h2><select class="select" id="competitionFilter"><option value="Toutes">Toutes les compétitions</option></select></div><div id="calendarFeed"></div></div><div class="note">Les calendriers réels doivent provenir de sources de données mises à jour. Les exemples ne sont pas des calendriers officiels.</div></section>
+<section class="page" id="sports"><div class="panel"><div class="panelhead"><h2>Sports disponibles</h2><span class="sub">Disciplines couvertes</span></div><div class="grid" id="sportDirectory"></div></div><div class="panel"><div class="panelhead"><h2>Répertoire des championnats</h2><select class="select" id="sportFilter"><option value="Tous">Tous les sports</option></select></div><div class="grid" id="competitionDirectory"></div></div><div class="note">Cette liste présente des compétitions majeures et des exemples par discipline. Elle ne prétend pas recenser chaque compétition locale ou amateur du monde.</div></section>
+<section class="page" id="classements"><div class="panel"><div class="panelhead"><h2>Classement — exemple pédagogique</h2><select class="select" id="leagueSelect"><option>Premier League</option><option>La Liga</option><option>Ligue 1</option><option>Serie A</option><option>Bundesliga</option></select></div><div class="tablewrap"><table class="standings"><thead><tr><th>#</th><th>Équipe</th><th>J</th><th>G</th><th>N</th><th>P</th><th>Pts</th></tr></thead><tbody id="tableBody"></tbody></table></div></div><div class="note">Classement fictif de démonstration, à ne pas confondre avec le classement officiel d'une saison.</div></section>
+<section class="page" id="equipes"><div class="panel"><div class="panelhead"><h2>Répertoire des équipes</h2><span class="sub">Clubs connus</span></div><div class="grid" id="teamDirectory"></div></div></section>
+<section class="page" id="statistiques"><div class="grid"><div class="tile"><small>Statistique expliquée</small><strong>Possession</strong><small>Part du temps de contrôle du ballon.</small></div><div class="tile"><small>Statistique expliquée</small><strong>Tirs cadrés</strong><small>Tirs qui prennent la direction du cadre.</small></div><div class="tile"><small>Statistique expliquée</small><strong>Passes réussies</strong><small>Passes arrivées à un partenaire.</small></div><div class="tile"><small>Statistique expliquée</small><strong>Duels gagnés</strong><small>Duels remportés dans les différentes zones.</small></div><div class="tile"><small>Statistique expliquée</small><strong>Récupérations</strong><small>Actions permettant de reprendre le ballon.</small></div><div class="tile"><small>Statistique expliquée</small><strong>Coups de pied arrêtés</strong><small>Corners, coups francs et penalties.</small></div></div><div class="note">Les statistiques d’un événement précis seront affichées lorsqu’une source de données adaptée à la discipline sera connectée. Cette page explique les indicateurs, elle ne fabrique pas de statistiques réelles.</div></section>
+<section class="page" id="actualites"><div class="panel"><div class="panelhead"><h2>Actualités & analyses</h2><span class="sub">Dossiers éditoriaux</span></div><div class="newsitem"><span class="label">Tactique</span><h3>Comment fonctionne le pressing haut ?</h3><p>Comprendre la coordination des joueurs, les lignes de passe et les espaces laissés derrière le bloc.</p></div><div class="newsitem"><span class="label">Analyse</span><h3>La possession suffit-elle pour dominer ?</h3><p>Pourquoi il faut aussi observer la qualité des occasions, la progression et les tirs.</p></div><div class="newsitem"><span class="label">Culture foot</span><h3>Les rôles du milieu de terrain</h3><p>Sentinelle, relayeur et meneur : trois fonctions qui peuvent se compléter.</p></div></div><div class="note">Articles pédagogiques de démonstration. Les nouvelles récentes ne seront publiées qu'après vérification auprès de sources fiables.</div></section>
+<section class="page" id="apropos"><div class="panel"><h2>À propos de SCORE LIFE</h2><p>Un site indépendant consacré aux résultats, au calendrier, aux statistiques, aux clubs, aux compétitions et à la compréhension de nombreux sports.</p><p>Notre objectif : couvrir plusieurs disciplines — football, basketball, tennis, rugby, handball, volleyball, cricket, baseball, hockey, sports automobiles, athlétisme et bien d’autres — en distinguant les données vérifiées des exemples.</p></div></section>
+<footer>© <span id="year"></span> SCORE LIFE · Information sportive · Les données de démonstration sont clairement signalées.</footer>
+</main></div>
+<script>
+const titles={live:'Résultats & événements',calendrier:'Calendrier',sports:'Sports & championnats',classements:'Classements',equipes:'Équipes & clubs',statistiques:'Statistiques',actualites:'Actualités',apropos:'À propos'};
+function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id];}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
+document.getElementById('today').textContent=new Intl.DateTimeFormat('fr-FR',{dateStyle:'full'}).format(new Date());document.getElementById('year').textContent=new Date().getFullYear();
+const sports=[
+{name:'Football',icon:'⚽',comps:['Coupe du monde FIFA','Ligue des champions UEFA','Europa League','Premier League','La Liga','Ligue 1','Serie A','Bundesliga','Saudi Pro League','Botola Pro','Championnat du Burkina Faso','CAN']},
+{name:'Basketball',icon:'🏀',comps:['NBA','WNBA','EuroLeague','EuroCup','Basketball Africa League (BAL)','Championnat du monde FIBA','AfroBasket','NCAA']},
+{name:'Tennis',icon:'🎾',comps:['Open d’Australie','Roland-Garros','Wimbledon','US Open','ATP Tour','WTA Tour','Coupe Davis','Billie Jean King Cup']},
+{name:'Rugby',icon:'🏉',comps:['Coupe du monde de rugby','Six Nations','The Rugby Championship','Top 14','Premiership Rugby','United Rugby Championship']},
+{name:'Handball',icon:'🤾',comps:['Championnat du monde IHF','EHF Champions League','Ligue des champions EHF féminine','Bundesliga','LNH Starligue','CAN de handball']},
+{name:'Volleyball',icon:'🏐',comps:['Volleyball Nations League','Championnat du monde FIVB','Ligue des champions CEV','PlusLiga','SuperLega','Championnat d’Afrique']},
+{name:'Cricket',icon:'🏏',comps:['ICC Cricket World Cup','ICC T20 World Cup','Indian Premier League (IPL)','The Ashes','Big Bash League','Pakistan Super League']},
+{name:'Baseball',icon:'⚾',comps:['MLB','World Series','World Baseball Classic','NPB Japan','KBO League']},
+{name:'Hockey',icon:'🏒',comps:['NHL','IIHF World Championship','KHL','FIH Pro League','Coupe du monde de hockey']},
+{name:'Sports automobiles',icon:'🏎️',comps:['Formule 1','MotoGP','Formule 2','WRC','Formula E','24 Heures du Mans']},
+{name:'Athlétisme',icon:'🏃',comps:['Championnats du monde','Ligue de diamant','Jeux olympiques','Championnats d’Afrique','Marathons majeurs']},
+{name:'Boxe',icon:'🥊',comps:['Boxe aux Jeux olympiques','Championnats du monde IBA','Compétitions World Boxing']},
+{name:'Cyclisme',icon:'🚴',comps:['Tour de France','Giro d’Italia','Vuelta a España','UCI WorldTour','Championnats du monde UCI']},
+{name:'Natation',icon:'🏊',comps:['Championnats du monde World Aquatics','Championnats d’Europe','Jeux olympiques']},
+{name:'Golf',icon:'⛳',comps:['The Masters','PGA Championship','U.S. Open','The Open Championship','PGA Tour','DP World Tour']},
+{name:'Sports de combat',icon:'🥋',comps:['Judo – World Tour','Taekwondo – Championnats du monde','Lutte – Championnats du monde','Karaté – compétitions WKF']}
+];
+const allCompetitions=sports.flatMap(s=>s.comps.map(c=>({sport:s.name,name:c,icon:s.icon})));
+const matches=[
+{sport:'Football',league:'Premier League',time:'16:00',a:'Arsenal',b:'Chelsea'},
+{sport:'Football',league:'Ligue des champions UEFA',time:'20:00',a:'Real Madrid',b:'FC Barcelone'},
+{sport:'Basketball',league:'NBA',time:'01:30',a:'Los Angeles Lakers',b:'Boston Celtics'},
+{sport:'Tennis',league:'ATP Tour',time:'14:00',a:'Joueur A',b:'Joueur B'},
+{sport:'Rugby',league:'Top 14',time:'18:00',a:'Toulouse',b:'La Rochelle'},
+{sport:'Handball',league:'EHF Champions League',time:'19:00',a:'Équipe A',b:'Équipe B'},
+{sport:'Volleyball',league:'Volleyball Nations League',time:'17:00',a:'Équipe A',b:'Équipe B'},
+{sport:'Cricket',league:'Indian Premier League (IPL)',time:'15:30',a:'Équipe A',b:'Équipe B'},
+{sport:'Baseball',league:'MLB',time:'22:00',a:'New York Yankees',b:'Los Angeles Dodgers'},
+{sport:'Hockey',league:'NHL',time:'02:00',a:'Équipe A',b:'Équipe B'},
+{sport:'Sports automobiles',league:'Formule 1',time:'—',a:'Prochain Grand Prix',b:'Session à confirmer'},
+{sport:'Athlétisme',league:'Ligue de diamant',time:'—',a:'Prochaine réunion',b:'Programme à confirmer'}
+];
+function renderMatches(target,filter='Toutes'){let arr=matches.filter(m=>filter==='Toutes'||m.league===filter||m.sport===filter);document.getElementById(target).innerHTML=arr.map(m=>`<div class="league"><div class="leaguehead"><span>${sports.find(s=>s.name===m.sport)?.icon||'🏆'} ${m.league}</span><small>${m.sport} • Exemple</small></div><div class="match"><div class="matchtime">${m.time}</div><div class="teams"><div class="teamline"><span class="teamname">${m.a}</span></div><div class="teamline"><span class="teamname">${m.b}</span></div></div><div class="matchmeta">Démo</div></div></div>`).join('')||'<div class="empty">Aucun événement dans cette sélection.</div>';}
+document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-day]').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderMatches('matchFeed');});
+const compFilter=document.getElementById('competitionFilter');allCompetitions.forEach(c=>{const o=document.createElement('option');o.value=c.name;o.textContent=c.name+' — '+c.sport;compFilter.appendChild(o);});compFilter.onchange=e=>renderMatches('calendarFeed',e.target.value);
+renderMatches('matchFeed');renderMatches('calendarFeed');
+document.getElementById('sportDirectory').innerHTML=sports.map(s=>`<div class="tile"><strong>${s.icon} ${s.name}</strong><small>${s.comps.length} compétitions répertoriées</small></div>`).join('');
+const sportFilter=document.getElementById('sportFilter');sports.forEach(s=>{const o=document.createElement('option');o.value=s.name;o.textContent=s.name;sportFilter.appendChild(o);});
+function renderCompetitionDirectory(){const selected=sportFilter.value;const list=allCompetitions.filter(c=>selected==='Tous'||c.sport===selected);document.getElementById('competitionDirectory').innerHTML=list.map(c=>`<div class="tile"><strong>${c.icon} ${c.name}</strong><small>${c.sport}</small></div>`).join('');}sportFilter.onchange=renderCompetitionDirectory;renderCompetitionDirectory();
+const teams=['Arsenal','Chelsea','Liverpool','Manchester City','Real Madrid','FC Barcelone','Bayern Munich','Paris SG','Inter Milan','Al Ahly','Wydad AC','Los Angeles Lakers','Boston Celtics','New York Yankees','Los Angeles Dodgers','Toulouse Rugby'];
+document.getElementById('teamDirectory').innerHTML=teams.map((t,i)=>`<div class="tile"><strong>${['⚽','🏟️','🏀','🎾'][i%4]} ${t}</strong><small>Fiche équipe / club — informations générales</small></div>`).join('');
+const table=[['Arsenal',28,19,6,3,63],['Liverpool',28,18,7,3,61],['Manchester City',28,18,6,4,60],['Aston Villa',28,17,4,7,55],['Tottenham',28,16,5,7,53],['Manchester United',28,14,2,12,44]];
+document.getElementById('tableBody').innerHTML=table.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><b>${r[5]}</b></td></tr>`).join('');
+document.getElementById('globalSearch').addEventListener('input',e=>{let q=e.target.value.toLowerCase();if(!q)return;page('equipes');document.querySelectorAll('#teamDirectory .tile').forEach(t=>t.style.display=t.textContent.toLowerCase().includes(q)?'block':'none');});
+</script></body></html>
